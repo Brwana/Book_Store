@@ -1,57 +1,67 @@
 <!DOCTYPE html>
 <html>
-  <head>
+
+<head>
     <h1>Book Store</h1>
     <link rel="stylesheet" href="style.css">
     <script src="script.js"></script>
-  </head>
-  
-  
+</head>
+
+
 <body>
     <!-- Register_form -->
-    <form id="register_form" action="/my-handling-form-page" method="post">
-  <p>
-    <label for="name">Name:</label>
-    <input type="text" id="name" name="user_name"  required/>
-  </p>
-  <p>
-    <label for="mail">Email:</label>
-    <input type="email" id="mail" name="user_email" required/>
-  </p>
-  <p>
-    <label for="password">Password:</label>
-    <input type="password" id="password" name="Password" required/>
-  </p>
-    <p>
-    <label for="age">age:</label>
-    <input type="text" id="age" name="age"  required/>
-  </p>
+    <form id="register_form" action="http://localhost:3000/submit" method="post">
+        <p>
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="user_name" required />
+        </p>
+        <p>
+            <label for="mail">Email:</label>
+            <input type="email" id="mail" name="user_email" required />
+        </p>
+        <p>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="Password" required />
+        </p>
+        <p>
+            <label for="age">Age:</label>
+            <input type="number" id="age" name="age" required />
+        </p>
+        <p>
+            <label for="role">Role:</label>
+            <select name="role" id="role" required>
+                <option value="user">User</option>
+                <option value="admin">Admin</option>
+            </select>
+        </p>
 
-  <p class="button">
-  <button type="submit">Register</button>
-</p>
-<p>already have an account?<button onclick="showLoginForm()">login</button></p>
-</form>
 
-<!--login_form-->
+        <p class="button">
+            <button type="submit">Register</button>
+        </p>
+        <p>already have an account?<button onclick="showLoginForm()">login</button></p>
+    </form>
+
+    <!--login_form-->
 
     <form id="login_form" action="/my-handling-form-page" method="post">
-  <p>
-    <label for="mail">Email:</label>
-    <input type="email" id="mail" name="user_email" required/>
-  </p>
-  <p>
-    <label for="password">Password:</label>
-    <input type="password" id="password" name="Password" required/>
-  </p>
+        <p>
+            <label for="mail">Email:</label>
+            <input type="email" id="mail" name="user_email" required />
+        </p>
+        <p>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="Password" required />
+        </p>
 
-  <p class="button">
-  <button type="submit">Login</button>
-</p>
-<p>Create an account?<button onclick="showRegisterForm()">Register</button></p>
-</form>
+        <p class="button">
+            <button type="submit">Login</button>
+        </p>
+        <p>Create an account?<button onclick="showRegisterForm()">Register</button></p>
+    </form>
 
 
 
 </body>
+
 </html>
