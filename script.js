@@ -2,6 +2,9 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const bodyParser = require("body-parser");
+const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken");
+
 
 const app = express();
 const port = 3000;
@@ -30,17 +33,56 @@ const User = mongoose.model("users", {
     },
     role: String
 });
+
 // Route to handle form submission
-app.post("/submit", async (req, res) => {
+app.post("/register", async (req, res) => {
     try {
         const { user_name, user_email, Password, age, role } = req.body;
 
-        const user = new User({ user_name, user_email, Password, age, role });
+        const hashedPassword = await bcrypt.hash(Password, 10);
+
+        const user = new User({ user_name, user_email, Password: hashedPassword, age, role });
         await user.save();
 
         res.send("Data saved successfully!");
     } catch (err) {
         res.status(500).send("Error saving data: " + err.message);
+    }
+});
+
+const JWT_SECRET = "mykey";
+app.post("/login", async (req, res) => {
+    try {
+        const { user_email, Password } = req.body;
+
+        //Check if user exists
+        const user = await User.findOne({ user_email });
+        if (!user) {
+            return res.status(400).json({ error: "User not found" });
+        }
+
+        //Compare passwords
+        const isMatch = await bcrypt.compare(Password, user.Password);
+        if (!isMatch) {
+            return res.status(401).json({ error: "Invalid password" });
+        }
+
+        //Generate JWT
+        const token = jwt.sign(
+            { id: user._id, user_email: user.user_email },
+            JWT_SECRET,
+            { expiresIn: "1h" }
+        );
+
+        //Send success response
+        res.json({
+            message: "Login successful",
+            token
+        });
+
+    } catch (err) {
+        console.error("Login error:", err);
+        res.status(500).json({ error: "Server error" });
     }
 });
 
@@ -57,12 +99,4 @@ function showRegisterForm() {
     document.getElementById("login_form").style.display = "none";
     document.getElementById("register_form").style.display = "block";
 }
-// const User = mongoose.model("User", { name: String });
 
-// async function run() {
-//   const user = new User({ name: "Alice" });
-//   await user.save();
-//   console.log("User saved!");
-// }
-
-// run();
